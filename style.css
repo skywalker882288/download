@@ -1,0 +1,82 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  position: relative;
+  display: grid;
+  min-height: 100vh;
+  place-items: end center;
+  overflow: hidden;
+  background-color: #17191a;
+  background-image: url("../DragonEmblem.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+body::before {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(14, 16, 17, 0.06) 45%, rgba(14, 16, 17, 0.58) 100%);
+  content: "";
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  padding: 0 1.5rem 10vh;
+  text-align: center;
+}
+
+.download-btn {
+  position: relative;
+  display: inline-block;
+  min-width: 11rem;
+  padding: 1rem 2.8rem;
+  clip-path: polygon(0 50%, 9% 0, 88% 0, 100% 50%, 88% 100%, 9% 100%);
+  background: linear-gradient(155deg, #454a4b, #171a1b 58%);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.34);
+  color: #fff;
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 180ms ease, color 180ms ease, transform 180ms ease, filter 180ms ease;
+  backdrop-filter: blur(8px);
+}
+
+.download-btn::after {
+  position: absolute;
+  right: 12%;
+  bottom: 0.3rem;
+  left: 12%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.78), transparent);
+  content: "";
+}
+
+.download-btn:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(155deg, #d2d6d7, #777e80 58%);
+  color: #171a1b;
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.4));
+}
+
+.download-btn:active {
+  transform: translateY(0);
+}
+
+.download-btn:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding-bottom: 7vh;
+  }
+}
